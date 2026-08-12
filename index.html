@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>梦幻西游自动喊话器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>梦幻西游<span class="accent">自动喊话器</span></h1>
+      <div class="status-chip" id="statusChip">就绪</div>
+    </header>
+
+    <main>
+      <section class="card">
+        <label for="textInput">喊话内容</label>
+        <textarea
+          id="textInput"
+          placeholder="请输入要发送的文字内容..."
+          rows="4"
+        ></textarea>
+      </section>
+
+      <section class="card">
+        <label for="intervalInput">发送间隔（秒）</label>
+        <input
+          type="number"
+          id="intervalInput"
+          min="1"
+          value="30"
+          placeholder="30"
+        />
+        <p class="hint">建议间隔不少于10秒，避免频繁发送</p>
+      </section>
+
+      <section class="card presets">
+        <label>预置文字</label>
+        <div class="preset-list">
+          <button class="preset-btn" data-text="收69级号，有的密我">收69级号，有的密我</button>
+          <button class="preset-btn" data-text="收宝宝，有的密我">收宝宝，有的密我</button>
+          <button class="preset-btn" data-text="收装备，长期收购">收装备，长期收购</button>
+        </div>
+      </section>
+
+      <section class="controls">
+        <button id="sendOnceBtn" class="btn btn-secondary">立即发送一次</button>
+        <button id="startBtn" class="btn btn-primary">开始定时发送</button>
+        <button id="stopBtn" class="btn btn-danger" disabled>停止发送</button>
+      </section>
+
+      <section class="card instructions">
+        <h3>使用说明</h3>
+        <ol>
+          <li>在上方输入要发送的文字内容</li>
+          <li>设置发送间隔时间（秒）</li>
+          <li>点击"开始定时发送"前，请先激活游戏聊天框</li>
+          <li>程序会自动将文字输入到当前激活的窗口</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
